@@ -7,5 +7,54 @@
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
+    <!-- The header keeps the logo and navigation together on every page -->
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="Pawsitive Futures home">
+        <img src="images/logo.png" alt="">
+      </a>
+      <!-- Navigation links take visitors to another page or section -->
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <a class="search" href="#pets" aria-label="Find pets">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="7.2"></circle>
+            <path d="m16.1 16.1 5 5"></path>
+          </svg>
+        </a>
+        <a class="call" href="pet-to-adopt.html">Adopt a pet</a>
+      </div>
+      <!-- Native details opens the small screen menu -->
+      <details class="menu">
+        <summary class="toggle" aria-label="Toggle navigation menu">
+          <span class="lines" aria-hidden="true"></span>
+        </summary>
+        <!-- Repeated links keep each destination available on small screens -->
+        <nav class="smallnav" aria-label="Mobile navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="about.html">About</a>
+          <a href="#contact">Contact</a>
+          <a href="pet-to-adopt.html">Adopt a pet</a>
+        </nav>
+      </details>
+    </header>
+    <!-- Main marks the page content apart from the shared site header -->
+    <main>
+      <!-- This section groups the welcome message the photo and the actions -->
+      <section class="hero" aria-labelledby="title">
+        <!-- Alt text explains the dog photo to people using a screen reader -->
+        <img class="photo" src="images/pepper.png" alt="A white dog being gently petted">
+        <div class="content">
+          <h1 id="title">Every pet deserves a safe home</h1>
+          <div class="actions">
+            <a class="adopt" href="pet-to-adopt.html">Adopt a pet</a>
+            <a class="help" href="#involved">Get involved</a>
+          </div>
+        </div>
+      </section>
+    </main>
   </body>
 </html>

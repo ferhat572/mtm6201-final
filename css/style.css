@@ -1,7 +1,307 @@
+/* Border box includes padding in each width so parts fit the layout */
 * {
   box-sizing: border-box;
 }
 
+/* Base text styles set one font and color for the page */
 body {
   margin: 0;
+  color: #202020;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.header {
+  /* Grid separates the logo links and actions into clear areas */
+  display: grid;
+  /* AI prompt: space the logo links and buttons in a header for all screen sizes */
+  grid-template-columns: minmax(9rem, 1fr) auto minmax(9rem, 1fr);
+  align-items: center;
+  gap: 2rem;
+  min-height: 5rem;
+  padding: 0.75rem clamp(1.25rem, 2.2vw, 2rem);
+  background-color: #fff;
+}
+
+.brand {
+  display: block;
+  width: 9.5rem;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nav {
+  /* Flex keeps the links in one row and gap gives each link room */
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.nav a,
+.smallnav a {
+  color: inherit;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.nav a[aria-current="page"],
+.smallnav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+}
+
+.search {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.search svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.call {
+  display: inline-flex;
+  min-width: 10rem;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid #383838;
+  border-radius: 0.45rem;
+  color: #fff;
+  background-color: #383838;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu {
+  display: none;
+}
+
+.nav a:focus-visible,
+.smallnav a:focus-visible,
+.brand:focus-visible,
+.search:focus-visible,
+.call:focus-visible,
+.toggle:focus-visible {
+  /* Visible outlines show keyboard users which link or button has focus */
+  outline: 3px solid #185abc;
+  outline-offset: 3px;
+}
+
+.hero {
+  /* Two columns keep the message beside the photo on wide screens */
+  display: grid;
+  /* Zero minimums let both columns shrink and prevent page overflow */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 3rem;
+  min-height: 21rem;
+  padding: 2rem clamp(1.25rem, 2.2vw, 2rem);
+  background-color: #f5f6d5;
+}
+
+.photo {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  /* Aspect ratio keeps the photo wide and object fit fills it without stretching */
+  aspect-ratio: 16 / 9;
+  border: 1px solid #202020;
+  object-fit: cover;
+}
+
+.content {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+h1 {
+  /* Clamp changes the heading size but stops it getting too big or small */
+  max-width: 11ch;
+  margin: 0 0 3rem;
+  font-size: clamp(2.75rem, 5vw, 3.5rem);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.actions {
+  /* Wrapping lets the buttons move down when there is not enough row space */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.adopt,
+.help {
+  display: inline-flex;
+  min-width: 10rem;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border: 1px solid #202020;
+  border-radius: 0.45rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.adopt {
+  background-color: #383838;
+}
+
+.help {
+  /* Dark and green colors make the two actions easy to tell apart */
+  color: #111;
+  background-color: #91b995;
+}
+
+.adopt:focus-visible,
+.help:focus-visible {
+  outline: 3px solid #185abc;
+  outline-offset: 3px;
+}
+
+@media (max-width: 47.99rem) {
+  /* At small widths the menu replaces wide links so the header can fit */
+  .header {
+    display: flex;
+    min-height: 3.25rem;
+    justify-content: space-between;
+    padding: 0.4rem 0.75rem;
+    color: #fff;
+    background-color: #050505;
+  }
+
+  .brand {
+    width: 6rem;
+  }
+
+  .brand img {
+    filter: brightness(0) invert(1);
+  }
+
+  .nav,
+  .tools {
+    display: none;
+  }
+
+  .menu {
+    /* Relative makes this menu the anchor for the menu panel */
+    position: relative;
+    display: block;
+  }
+
+  .toggle {
+    display: flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Mobile AI prompt used how can I make a hamburger icon for site navigation */
+  .lines,
+  .lines::before,
+  .lines::after {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background-color: #fff;
+  }
+
+  .lines {
+    position: relative;
+  }
+
+  .lines::before,
+  .lines::after {
+    position: absolute;
+    left: 0;
+    content: "";
+  }
+
+  .lines::before {
+    top: -0.45rem;
+  }
+
+  .lines::after {
+    top: 0.45rem;
+  }
+
+  .smallnav {
+    /* Absolute places the menu under its button without pushing content down */
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: -0.75rem;
+    z-index: 1;
+    display: grid;
+    min-width: 12rem;
+    gap: 1rem;
+    padding: 1rem;
+    color: #202020;
+    background-color: #fff;
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 18%);
+  }
+
+  .smallnav a {
+    font-size: 1rem;
+  }
+
+  .hero {
+    /* Below this width flex stacks the photo and message for phone screens */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+
+  .photo {
+    aspect-ratio: 1.9 / 1;
+  }
+
+  h1 {
+    max-width: 20ch;
+    margin-bottom: 1.5rem;
+    font-size: clamp(2rem, 8vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  .actions {
+    display: grid;
+    width: min(100%, 14.5rem);
+    gap: 0.75rem;
+    margin-inline: auto;
+  }
 }
