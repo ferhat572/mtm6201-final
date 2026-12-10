@@ -55,6 +55,61 @@
           </div>
         </div>
       </section>
+      <!-- Browse cards let visitors meet a few pets before opening the full list -->
+      <section class="pets" id="pets" aria-labelledby="pets-title">
+        <div class="meethead">
+          <h2 id="pets-title">Meet pets</h2>
+          <a class="all" href="pet-to-adopt.html">
+            See All Pets
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <!-- Using a list keeps each pet as one item in a group for the page and screen readers -->
+        <ul class="cards" aria-label="Featured pets" tabindex="0">
+          <li class="card" id="jennifer">
+            <img class="pet" src="images/jennifer.png" alt="Jennifer the dog" loading="lazy">
+            <a class="profile" href="pet-profile.html?pet=jennifer" aria-label="View Jennifer's profile">View Profile</a>
+          </li>
+          <li class="card" id="rita">
+            <img class="pet" src="images/rita.png" alt="Rita the cat" loading="lazy">
+            <a class="profile" href="pet-profile.html?pet=rita" aria-label="View Rita's profile">View Profile</a>
+          </li>
+          <li class="card" id="zana">
+            <img class="pet" src="images/zana.png" alt="Zana the dog" loading="lazy">
+            <a class="profile" href="pet-profile.html?pet=zana" aria-label="View Zana's profile">View Profile</a>
+          </li>
+          <li class="card" id="max">
+            <img class="pet" src="images/max.png" alt="Max the cat" loading="lazy">
+            <a class="profile" href="pet-profile.html?pet=max" aria-label="View Max's profile">View Profile</a>
+          </li>
+        </ul>
+        <!-- Number links help phone users jump to a chosen pet in the scroll row -->
+        <nav class="pager" aria-label="Jump to a featured pet">
+          <a href="#jennifer" aria-label="Previous pet">&lsaquo;</a>
+          <a href="#jennifer" aria-current="location">1</a>
+          <a href="#rita">2</a>
+          <a href="#zana">3</a>
+          <a href="#max">4</a>
+          <a href="#max" aria-label="Next pet">&rsaquo;</a>
+        </nav>
+      </section>
+      <!-- A next step lets visitors continue after viewing the featured pets -->
+      <section class="ready" id="involved" aria-labelledby="ready-title">
+        <h2 id="ready-title">Ready To Get Started?</h2>
+        <a class="join" href="pet-to-adopt.html">Register Today</a>
+      </section>
     </main>
+    <!-- Finally the footer keeps contact and policy details easy to find -->
+    <footer class="footer" id="contact">
+      <p class="copyright">
+        <span>&copy; 2026 Pawsitive Futures</span>
+        <span>Privacy</span>
+        <span>Terms</span>
+      </p>
+      <nav class="foot" aria-label="Footer navigation">
+        <a href="#contact">Contact</a>
+        <span>Privacy</span>
+      </nav>
+    </footer>
   </body>
 </html>
