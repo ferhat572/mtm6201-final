@@ -597,3 +597,315 @@ h1 {
     margin-inline: auto;
   }
 }
+
+.adoptpage {
+  min-height: calc(100vh - 8.4rem);
+  padding: 1.25rem clamp(1rem, 1.5vw, 1.5rem) 2rem;
+  background-color: #f5f6d5;
+}
+
+.pagetitle {
+  max-width: none;
+  margin: 0 0 1.75rem;
+  font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+  font-style: normal;
+  line-height: 1.15;
+}
+
+.listing {
+  display: grid;
+  /* Filter column keeps its width while the pet cards use the remaining space */
+  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+}
+
+.filters {
+  padding: 1rem;
+  border: 1px solid #b8b8a8;
+  border-radius: 0.35rem;
+}
+
+.filtertitle {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.filterset {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.85rem 0 1rem;
+  border: 0;
+  border-top: 1px solid #b8b8a8;
+}
+
+.filterset legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.55rem;
+  font-weight: 700;
+}
+
+.filterset label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.filterset input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #91b995;
+}
+
+.resultcards {
+  display: grid;
+  /* Three columns match the desktop design and leave space for each photo */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resultcard {
+  min-width: 0;
+  border: 1px solid #383838;
+  background-color: #fff;
+}
+
+.resultphoto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55 / 1;
+  object-fit: cover;
+}
+
+.resultinfo {
+  display: flex;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.4rem;
+}
+
+.resultname {
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultlink {
+  display: inline-flex;
+  min-width: 6rem;
+  min-height: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #202020;
+  border-radius: 0.25rem;
+  color: #fff;
+  background-color: #383838;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+.pages a {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid #b8b8b8;
+  border-radius: 0.5rem;
+  color: #202020;
+  background-color: #fff;
+  text-decoration: none;
+}
+
+.pages a[aria-current="page"] {
+  border: 2px solid #383838;
+  background-color: #eee;
+}
+
+.pages span {
+  padding-inline: 0.35rem;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.resultlink:focus-visible,
+.pages a:focus-visible,
+.filterset input:focus-visible {
+  outline: 3px solid #185abc;
+  outline-offset: 3px;
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .adoptpage {
+    padding-top: 1rem;
+  }
+
+  .listing {
+    display: block;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border: 0;
+    border-bottom: 1px solid #b8b8a8;
+    border-radius: 0;
+  }
+
+  .filtertitle {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .filterset {
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+
+  .filterset legend {
+    grid-column: 1 / -1;
+  }
+
+  .resultcards {
+    /* Reducing to two columns gives each pet card more room on a tablet */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .adoptpage {
+    min-height: calc(100vh - 6.45rem);
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  .pagetitle {
+    max-width: 12ch;
+    margin-bottom: 1rem;
+    font-size: clamp(2.5rem, 10vw, 3.25rem);
+  }
+
+  .listing {
+    /* Phone screens stack the filters above the pet results */
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .filters {
+    width: min(100%, 20rem);
+    align-self: center;
+    padding: 1rem 1.25rem;
+  }
+
+  .filtertitle {
+    margin-bottom: 1.1rem;
+  }
+
+  .filterset {
+    gap: 0.6rem;
+    padding-block: 0.9rem 1rem;
+  }
+
+  .filterset label {
+    font-size: 0.9rem;
+  }
+
+  .results {
+    width: calc(100vw - 1.25rem);
+    margin-left: -1.25rem;
+    overflow: hidden;
+  }
+
+  .resultcards {
+    display: flex;
+    gap: 1.15rem;
+    /* Horizontal scrolling keeps each pet card wide enough to read */
+    overflow-x: auto;
+    padding: 0 1.25rem 0.5rem;
+    scroll-padding-inline: 1.25rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .resultcard {
+    flex: 0 0 8.2rem;
+    scroll-snap-align: start;
+  }
+
+  .resultphoto {
+    aspect-ratio: 1 / 1;
+  }
+
+  .resultinfo {
+    gap: 0.2rem;
+    padding: 0.2rem 0.25rem;
+  }
+
+  .resultname {
+    font-size: 0.75rem;
+  }
+
+  .resultlink {
+    min-width: 4.2rem;
+    min-height: 1.25rem;
+    padding: 0.1rem 0.2rem;
+    font-size: 0.55rem;
+  }
+
+  .pages {
+    margin-top: 0.5rem;
+    padding-right: 1.25rem;
+  }
+
+  .pages a:not(:first-child):not(:last-child),
+  .pages span {
+    display: none;
+  }
+
+  .pages a {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .pages a:first-child {
+    display: none;
+  }
+
+  .pages a:last-child {
+    border: 0;
+    color: #91b995;
+    background: transparent;
+    font-size: 2rem;
+  }
+}

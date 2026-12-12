@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Meet the pets looking for a new home at Pawsitive Futures.">
+    <title>Pets to Adopt | Pawsitive Futures</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!-- Shared header is copied from the home page for the same site navigation -->
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="Pawsitive Futures home">
+        <img src="images/logo.png" alt="">
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <a class="search" href="#results" aria-label="Find pets">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="7.2"></circle>
+            <path d="m16.1 16.1 5 5"></path>
+          </svg>
+        </a>
+        <a class="call" href="pet-to-adopt.html" aria-current="page">Adopt a pet</a>
+      </div>
+      <details class="menu">
+        <summary class="toggle" aria-label="Toggle navigation menu">
+          <span class="lines" aria-hidden="true"></span>
+        </summary>
+        <nav class="smallnav" aria-label="Mobile navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="#contact">Contact</a>
+          <a href="pet-to-adopt.html" aria-current="page">Adopt a pet</a>
+        </nav>
+      </details>
+    </header>
+    <main class="adoptpage">
+      <!-- Heading tells visitors that this page is for finding pets to adopt -->
+      <h1 class="pagetitle">Find your new companion</h1>
+      <!-- Separate areas keep the filters beside the pet results on large screens -->
+      <div class="listing">
+        <!-- Filters group the pet type and age choices in one place -->
+        <form class="filters" aria-label="Pet filters">
+          <h2 class="filtertitle">Filters</h2>
+          <!-- Legends give each set of checkboxes a clear label -->
+          <fieldset class="filterset">
+            <legend>Type</legend>
+            <label><input type="checkbox" name="type" value="dog" checked> Dogs</label>
+            <label><input type="checkbox" name="type" value="cat"> Cats</label>
+          </fieldset>
+          <!-- Age options use a separate group so visitors can choose the age they want -->
+          <fieldset class="filterset">
+            <legend>Age</legend>
+            <label><input type="checkbox" name="age" value="baby"> Babies</label>
+            <label><input type="checkbox" name="age" value="young"> Young</label>
+            <label><input type="checkbox" name="age" value="adult" checked> Adult</label>
+            <label><input type="checkbox" name="age" value="older"> Older</label>
+          </fieldset>
+        </form>
+        <!-- Results have a heading for screen readers even though it is hidden visually -->
+        <section class="results" id="results" aria-labelledby="pagetitle">
+          <h2 class="hidden" id="pagetitle">Pets available for adoption</h2>
+          <!-- Grouping each pet in a list gives the results a clear order -->
+          <ul class="resultcards">
+            <li class="resultcard" id="jennifer">
+              <img class="resultphoto" src="images/jennifer.png" alt="Jennifer, a brown and white dog" loading="lazy">
+              <div class="resultinfo">
+                <h3 class="resultname">Jennifer</h3>
+                <a class="resultlink" href="pet-profile.html?pet=jennifer">View Profile</a>
+              </div>
+            </li>
+            <li class="resultcard" id="pepper">
+              <img class="resultphoto" src="images/pepper.png" alt="Pepper, a white dog" loading="lazy">
+              <div class="resultinfo">
+                <h3 class="resultname">Pepper</h3>
+                <a class="resultlink" href="pet-profile.html?pet=pepper">View Profile</a>
+              </div>
+            </li>
+            <li class="resultcard" id="zana">
+              <img class="resultphoto" src="images/zana.png" alt="Zana, a black and white dog" loading="lazy">
+              <div class="resultinfo">
+                <h3 class="resultname">Zana</h3>
+                <a class="resultlink" href="pet-profile.html?pet=zana">View Profile</a>
+              </div>
+            </li>
+            <li class="resultcard" id="mizo">
+              <img class="resultphoto" src="images/mizo.png" alt="Mizo, a brown dog on a leash" loading="lazy">
+              <div class="resultinfo">
+                <h3 class="resultname">Mizo</h3>
+                <a class="resultlink" href="pet-profile.html?pet=mizo">View Profile</a>
+              </div>
+            </li>
+            <li class="resultcard" id="diego">
+              <img class="resultphoto" src="images/diego.png" alt="Diego, a white and brown dog" loading="lazy">
+              <div class="resultinfo">
+                <h3 class="resultname">Diego</h3>
+                <a class="resultlink" href="pet-profile.html?pet=diego">View Profile</a>
+              </div>
+            </li>
+            <li class="resultcard" id="rocco">
+              <img class="resultphoto" src="images/rocco.png" alt="Rocco, a tan dog" loading="lazy">
+              <div class="resultinfo">
+                <h3 class="resultname">Rocco</h3>
+                <a class="resultlink" href="pet-profile.html?pet=rocco">View Profile</a>
+              </div>
+            </li>
+          </ul>
+          <!-- Jump links move visitors to pet cards in this first page layout -->
+          <nav class="pages" aria-label="Pet result pages">
+            <a href="#results" aria-label="Previous page">&lsaquo;</a>
+            <a href="#jennifer" aria-current="page">1</a>
+            <a href="#pepper">2</a>
+            <a href="#zana">3</a>
+            <span aria-hidden="true">...</span>
+            <a href="#rocco">8</a>
+            <a href="#pepper" aria-label="Next page">&rsaquo;</a>
+          </nav>
+        </section>
+      </div>
+    </main>
+    <!-- Matching footer is copied from the home page to keep site details consistent -->
+    <footer class="footer" id="contact">
+      <p class="copyright">
+        <span>&copy; 2026 Pawsitive Futures</span>
+        <span>Privacy</span>
+        <span>Terms</span>
+      </p>
+      <nav class="foot" aria-label="Footer navigation">
+        <a href="#contact">Contact</a>
+        <span>Privacy</span>
+      </nav>
+    </footer>
+  </body>
+</html>
