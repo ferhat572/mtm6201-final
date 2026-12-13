@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Meet Pepper and learn why he is looking for a new home.">
+    <title>Pepper | Pawsitive Futures</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!-- I reused the page headerused in the two previous pages -->
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="Pawsitive Futures home">
+        <img src="images/logo.png" alt="">
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <a class="search" href="pet-to-adopt.html" aria-label="Find pets">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="7.2"></circle>
+            <path d="m16.1 16.1 5 5"></path>
+          </svg>
+        </a>
+        <a class="call" href="pet-to-adopt.html" aria-current="page">Adopt a pet</a>
+      </div>
+      <details class="menu">
+        <summary class="toggle" aria-label="Toggle navigation menu">
+          <span class="lines" aria-hidden="true"></span>
+        </summary>
+        <nav class="smallnav" aria-label="Mobile navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="#contact">Contact</a>
+          <a href="pet-to-adopt.html" aria-current="page">Adopt a pet</a>
+        </nav>
+      </details>
+    </header>
+    <main class="profilepage">
+      <!-- This first section introduces Pepper before the visitor reads the next steps -->
+      <section class="profilelead" aria-labelledby="petname">
+        <img class="profilephoto" src="images/pepper.png" alt="Pepper resting while someone gently pets him">
+        <div class="petinfo">
+          <h1 class="petname" id="petname">Pepper</h1>
+          <!-- Traits are a list so each part of Pepper description is easy to scan -->
+          <ul class="traits">
+            <li>Sweet dog</li>
+            <li>Calm at home</li>
+            <li>Looking for a family</li>
+          </ul>
+          <p class="fee">
+            <span class="coin" aria-hidden="true">$</span>
+            <span><strong>Adoption fee</strong><br>$250</span>
+          </p>
+          <div class="profileactions">
+            <a class="apply" href="pet-to-adopt.html">Adopt Me</a>
+            <a class="meet" href="pet-to-adopt.html">Book a meet &amp; greet</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
