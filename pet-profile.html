@@ -56,11 +56,86 @@
             <span><strong>Adoption fee</strong><br>$250</span>
           </p>
           <div class="profileactions">
-            <a class="apply" href="pet-to-adopt.html">Adopt Me</a>
-            <a class="meet" href="pet-to-adopt.html">Book a meet &amp; greet</a>
+            <a class="apply" href="#application">Adopt Me</a>
+            <a class="meet" href="#visit">Book a meet &amp; greet</a>
           </div>
         </div>
       </section>
+      <div class="profilebottom">
+        <!-- Application form collects contact details and confirms home guidance -->
+        <form class="application" id="application" aria-labelledby="applicationtitle">
+          <h2 id="applicationtitle">Meet Pepper</h2>
+          <!-- Grouped fields keep the contact details together -->
+          <div class="fields">
+            <!-- Browser autofill helps with contact details and required fields cannot be left empty -->
+            <label class="field">Full name
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label class="field">Email
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label class="field">Phone
+              <input type="tel" name="phone" autocomplete="tel" required>
+            </label>
+            <label class="field">Preferred visit date
+              <input type="date" name="visit" required>
+            </label>
+          </div>
+          <!-- Agreement must be checked before the form can be submitted -->
+          <label class="agree">
+            <input type="checkbox" name="guidance" required>
+            <span>I have read the apartment and home guidance</span>
+          </label>
+          <button class="submit" type="submit">Submit application</button>
+        </form>
+        <!-- Process steps explain what happens after an adoption application -->
+        <section class="process" id="visit" aria-labelledby="processtitle">
+          <h2 id="processtitle">What happens next</h2>
+          <!-- Ordered steps show the path from applying to bringing Pepper home -->
+          <ol class="steps">
+            <li class="step">
+              <span class="stepnum">1</span>
+              <div>
+                <h3>Applied</h3>
+                <p>You send in the adoption form for Pepper.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="stepnum">2</span>
+              <div>
+                <h3>Reviewed</h3>
+                <p>Our team reads your answers and checks the details.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="stepnum">3</span>
+              <div>
+                <h3>Meet &amp; greet</h3>
+                <p>You visit Pepper to see if you match.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="stepnum">4</span>
+              <div>
+                <h3>Home!</h3>
+                <p>Pepper goes home with you to start a new life.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
     </main>
+    <!-- Footer uses the same site details as the other pages -->
+    <footer class="footer" id="contact">
+      <p class="copyright">
+        <span>&copy; 2026 Pawsitive Futures</span>
+        <span>Privacy</span>
+        <span>Terms</span>
+      </p>
+      <nav class="foot" aria-label="Footer navigation">
+        <a href="#contact">Contact</a>
+        <span>Privacy</span>
+      </nav>
+    </footer>
   </body>
 </html>

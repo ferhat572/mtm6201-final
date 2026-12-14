@@ -1086,3 +1086,241 @@ h1 {
     font-size: 0.62rem;
   }
 }
+
+.profilebottom {
+  /* Paired sections put the form and steps beside each other on desktop */
+  display: grid;
+  /* Fractions give the form and timeline space based on their content */
+  grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: 0 1.5rem 2rem;
+}
+
+.application {
+  padding: 1.25rem;
+  border: 1px solid #777;
+  border-radius: 0.5rem;
+  background-color: #fff;
+}
+
+.application h2 {
+  margin: 0 0 1rem;
+  font-size: 1.8rem;
+}
+
+.fields {
+  /* Form fields use two columns so related details stay easy to compare */
+  display: grid;
+  /* Equal columns keep each pair of fields aligned */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
+}
+
+.field {
+  /* Labels sit above each input to make the form easier to scan */
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  /* Minimum height gives each input enough room for typing and tapping */
+  min-height: 2.4rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #b8b8b8;
+  border-radius: 0.3rem;
+  font: inherit;
+}
+
+.agree {
+  /* Checkbox and guidance text stay together as one consent choice */
+  display: flex;
+  /* Aligning at the top keeps the box beside the first line of longer text */
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 1rem 0 0.75rem;
+  font-size: 0.8rem;
+}
+
+.agree input {
+  margin: 0.15rem 0 0;
+  accent-color: #91b995;
+}
+
+.submit {
+  min-width: 12rem;
+  min-height: 2.7rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #383838;
+  border-radius: 0.35rem;
+  color: #fff;
+  background-color: #383838;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.process {
+  padding: 0.25rem 0.5rem;
+}
+
+.process h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps::before {
+  /* Dashed line connects the numbers to show the order of the process */
+  position: absolute;
+  top: 1.4rem;
+  bottom: 1.4rem;
+  left: 1.45rem;
+  border-left: 1px dashed #777;
+  content: "";
+}
+
+.step {
+  /* Timeline rows put the number beside its step description */
+  position: relative;
+  display: grid;
+  /* First column holds the number while the second holds its description */
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.8rem;
+}
+
+.stepnum {
+  z-index: 1;
+  display: grid;
+  width: 3rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid #383838;
+  border-radius: 50%;
+  background-color: #fff;
+  font-weight: 700;
+}
+
+.step h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.step p {
+  margin: 0;
+  font-family: monospace;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.application :focus-visible {
+  outline: 3px solid #185abc;
+  outline-offset: 3px;
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .profilebottom {
+    /* Across tablet widths the form and steps each take a full row */
+    /* One column lets both sections use the tablet width */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .profilebottom {
+    /* Narrow screens place the form before the adoption timeline */
+    /* Single column keeps the form and steps from becoming too narrow */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0 1.25rem 1.5rem;
+  }
+
+  .application {
+    padding: 0.8rem;
+  }
+
+  .application h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.65rem;
+  }
+
+  .fields {
+    gap: 0.6rem;
+  }
+
+  .field {
+    gap: 0.2rem;
+    font-size: 0.68rem;
+  }
+
+  .field input {
+    min-height: 2rem;
+    padding: 0.25rem;
+  }
+
+  .agree {
+    gap: 0.35rem;
+    margin: 0.75rem 0;
+    font-size: 0.65rem;
+  }
+
+  .submit {
+    width: min(100%, 10rem);
+    min-width: 0;
+    min-height: 2.2rem;
+    padding: 0.35rem;
+    font-size: 0.68rem;
+  }
+
+  .process {
+    padding: 0.25rem 0;
+  }
+
+  .process h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.35rem;
+  }
+
+  .steps {
+    /* Less space between steps keeps the full timeline comfortable on phones */
+    gap: 0.35rem;
+  }
+
+  .steps::before {
+    left: 0.95rem;
+  }
+
+  .step {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .stepnum {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .step h3 {
+    margin-bottom: 0.2rem;
+    font-size: 0.95rem;
+  }
+
+  .step p {
+    font-size: 0.65rem;
+  }
+}
